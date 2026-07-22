@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:pages": "tsc -b && vite build --base=/palmind-dashboard/",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint ."
