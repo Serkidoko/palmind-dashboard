@@ -1,0 +1,110 @@
+import {
+  Bot,
+  ChevronDown,
+  GitBranch,
+  LayoutDashboard,
+  Library,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Settings2,
+  Sparkles,
+  X,
+} from 'lucide-react'
+
+const primaryNav = [
+  { label: 'Home', icon: LayoutDashboard },
+  { label: 'Agents', icon: Bot, count: 4 },
+  { label: 'Workflows', icon: GitBranch, count: 7 },
+  { label: 'Assets', icon: Library },
+]
+
+interface SidebarProps {
+  activeNav: string
+  collapsed: boolean
+  mobileOpen: boolean
+  onNavChange: (label: string) => void
+  onToggle: () => void
+  onCloseMobile: () => void
+}
+
+export function Sidebar({
+  activeNav,
+  collapsed,
+  mobileOpen,
+  onNavChange,
+  onToggle,
+  onCloseMobile,
+}: SidebarProps) {
+  return (
+    <>
+      <button
+        className={`sidebar-backdrop ${mobileOpen ? 'is-visible' : ''}`}
+        aria-label="Close navigation"
+        onClick={onCloseMobile}
+        tabIndex={mobileOpen ? 0 : -1}
+      />
+      <aside className={`sidebar ${collapsed ? 'is-collapsed' : ''} ${mobileOpen ? 'is-open' : ''}`}>
+        <div className="sidebar__top">
+          <a className="brand" href="#main-content" aria-label="AURA dashboard home">
+            <span className="brand__mark" aria-hidden="true">
+              <Sparkles size={18} strokeWidth={2.4} />
+            </span>
+            <span className="brand__name">AURA</span>
+          </a>
+          <button className="icon-button sidebar__mobile-close" onClick={onCloseMobile} aria-label="Close navigation">
+            <X size={20} />
+          </button>
+        </div>
+
+        <button className="workspace-switcher" aria-label="Switch workspace">
+          <span className="workspace-switcher__logo">NS</span>
+          <span className="workspace-switcher__copy">
+            <strong>Northstar Studio</strong>
+            <small>Creative workspace</small>
+          </span>
+          <ChevronDown className="workspace-switcher__chevron" size={16} />
+        </button>
+
+        <nav className="sidebar__nav" aria-label="Primary navigation">
+          <span className="sidebar__eyebrow">Workspace</span>
+          {primaryNav.map(({ label, icon: Icon, count }) => (
+            <button
+              key={label}
+              className={`nav-item ${activeNav === label ? 'is-active' : ''}`}
+              onClick={() => onNavChange(label)}
+              aria-current={activeNav === label ? 'page' : undefined}
+              title={collapsed ? label : undefined}
+            >
+              <Icon size={19} strokeWidth={1.8} />
+              <span className="nav-item__label">{label}</span>
+              {count ? <span className="nav-item__count">{count}</span> : null}
+            </button>
+          ))}
+        </nav>
+
+        <div className="sidebar__footer">
+          <button className="nav-item" onClick={() => onNavChange('Settings')} title={collapsed ? 'Settings' : undefined}>
+            <Settings2 size={19} strokeWidth={1.8} />
+            <span className="nav-item__label">Settings</span>
+          </button>
+          <button className="account-card" aria-label="Open account menu">
+            <span className="avatar">AM</span>
+            <span className="account-card__copy">
+              <strong>Alex Morgan</strong>
+              <small>alex@northstar.co</small>
+            </span>
+            <ChevronDown className="account-card__chevron" size={15} />
+          </button>
+          <button
+            className="sidebar__collapse"
+            onClick={onToggle}
+            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          >
+            {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
+            <span>{collapsed ? 'Expand' : 'Collapse sidebar'}</span>
+          </button>
+        </div>
+      </aside>
+    </>
+  )
+}
