@@ -73,7 +73,9 @@ body {
 }
 
 button,
-input {
+input,
+textarea,
+select {
   font: inherit;
 }
 
@@ -93,7 +95,9 @@ a {
 
 button:focus-visible,
 a:focus-visible,
-input:focus-visible {
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--focus) 38%, transparent);
   outline-offset: 2px;
 }
@@ -174,7 +178,7 @@ h3,
 .brand__name {
   font-size: 17px;
   font-weight: 700;
-  letter-spacing: .16em;
+  letter-spacing: -.02em;
 }
 
 .workspace-switcher {
@@ -1532,6 +1536,7 @@ h3,
     bottom: 16px;
     left: 16px;
   }
+
 }
 
 @media (prefers-reduced-motion: reduce) {

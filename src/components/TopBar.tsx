@@ -1,5 +1,6 @@
 import { Bell, Menu, Moon, Plus, Search, Sun } from 'lucide-react'
 import type { Theme } from '../hooks/useTheme'
+import type { CreateKind } from './CreateDialog'
 
 interface TopBarProps {
   query: string
@@ -9,7 +10,7 @@ interface TopBarProps {
   onToggleTheme: () => void
   onToggleCreate: () => void
   onOpenMobile: () => void
-  onCreate: (kind: string) => void
+  onCreate: (kind: CreateKind) => void
 }
 
 export function TopBar({

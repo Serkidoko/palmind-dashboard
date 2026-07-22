@@ -1,0 +1,230 @@
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow-y: auto;
+  background: rgb(19 19 16 / 58%);
+  backdrop-filter: blur(5px);
+  animation: dialog-fade 180ms ease-out both;
+}
+
+.create-dialog {
+  width: min(620px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 28px 80px rgb(17 17 14 / 24%);
+  animation: dialog-enter 240ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.create-dialog__header {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 34px;
+  gap: 14px;
+  align-items: center;
+  padding: 22px 24px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.create-dialog__header h2 {
+  margin-top: 2px;
+  font-size: 22px;
+  letter-spacing: -.025em;
+}
+
+.create-dialog__icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  color: #7c321e;
+  background: var(--accent-soft);
+  border-radius: 13px 13px 13px 4px;
+}
+
+.create-dialog__icon--workflow {
+  color: #245e5b;
+  background: #dcefeb;
+}
+
+:root[data-theme='dark'] .create-dialog__icon--workflow {
+  color: #8bd5cf;
+  background: #263c38;
+}
+
+.create-form {
+  display: grid;
+  gap: 18px;
+  padding: 22px 24px 24px;
+}
+
+.create-form__intro {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  color: var(--text-soft);
+  font-size: 13px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.create-form__intro svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--accent);
+}
+
+.form-field {
+  position: relative;
+  display: grid;
+  gap: 7px;
+}
+
+.form-field > label,
+.form-label {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+  width: 100%;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-field input,
+.form-field select {
+  min-height: 46px;
+  padding: 0 13px;
+}
+
+.form-field textarea {
+  min-height: 108px;
+  padding: 11px 13px 26px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.form-field input:hover,
+.form-field textarea:hover,
+.form-field select:hover {
+  border-color: var(--border-strong);
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+  background: var(--surface-raised);
+  border-color: color-mix(in srgb, var(--focus) 55%, var(--border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 10%, transparent);
+  outline: 0;
+}
+
+.form-field > small,
+.workflow-starter > small {
+  color: var(--text-faint);
+  font-size: 11px;
+}
+
+.form-field textarea + small {
+  position: absolute;
+  right: 11px;
+  bottom: 8px;
+}
+
+.workflow-starter {
+  display: grid;
+  gap: 8px;
+}
+
+.workflow-starter__steps {
+  display: grid;
+  grid-template-columns: 1fr 24px 1fr 24px 1fr;
+  align-items: center;
+}
+
+.workflow-starter__steps span {
+  display: grid;
+  min-height: 44px;
+  place-items: center;
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.workflow-starter__steps i {
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.create-dialog__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.create-dialog__footer .primary-button:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
+
+@keyframes dialog-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dialog-enter {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 430px) {
+  .dialog-backdrop {
+    place-items: end center;
+    padding: 0;
+  }
+
+  .create-dialog {
+    width: 100%;
+    max-height: calc(100vh - 24px);
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .create-dialog__header {
+    padding: 18px 16px 15px;
+  }
+
+  .create-form {
+    gap: 15px;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  }
+
+  .workflow-starter__steps {
+    grid-template-columns: 1fr 14px 1fr 14px 1fr;
+  }
+
+  .create-dialog__footer .secondary-button,
+  .create-dialog__footer .primary-button {
+    flex: 1;
+  }
+}

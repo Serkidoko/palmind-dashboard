@@ -13,8 +13,8 @@ import {
 
 const primaryNav = [
   { label: 'Home', icon: LayoutDashboard },
-  { label: 'Agents', icon: Bot, count: 4 },
-  { label: 'Workflows', icon: GitBranch, count: 7 },
+  { label: 'Agents', icon: Bot },
+  { label: 'Workflows', icon: GitBranch },
   { label: 'Assets', icon: Library },
 ]
 
@@ -22,6 +22,8 @@ interface SidebarProps {
   activeNav: string
   collapsed: boolean
   mobileOpen: boolean
+  agentCount: number
+  workflowCount: number
   onNavChange: (label: string) => void
   onToggle: () => void
   onCloseMobile: () => void
@@ -31,6 +33,8 @@ export function Sidebar({
   activeNav,
   collapsed,
   mobileOpen,
+  agentCount,
+  workflowCount,
   onNavChange,
   onToggle,
   onCloseMobile,
@@ -46,11 +50,11 @@ export function Sidebar({
       />
       <aside className={`sidebar ${collapsed ? 'is-collapsed' : ''} ${mobileOpen ? 'is-open' : ''}`}>
         <div className="sidebar__top">
-          <a className="brand" href="#main-content" aria-label="AURA dashboard home">
+          <a className="brand" href="#main-content" aria-label="PALmind dashboard home">
             <span className="brand__mark" aria-hidden="true">
               <Sparkles size={18} strokeWidth={2.4} />
             </span>
-            <span className="brand__name">AURA</span>
+            <span className="brand__name">PALmind</span>
           </a>
           <button className="icon-button sidebar__mobile-close" onClick={onCloseMobile} aria-label="Close navigation">
             <X size={20} />
@@ -68,19 +72,22 @@ export function Sidebar({
 
         <nav className="sidebar__nav" aria-label="Primary navigation">
           <span className="sidebar__eyebrow">Workspace</span>
-          {primaryNav.map(({ label, icon: Icon, count }) => (
-            <button
-              key={label}
-              className={`nav-item ${activeNav === label ? 'is-active' : ''}`}
-              onClick={() => onNavChange(label)}
-              aria-current={activeNav === label ? 'page' : undefined}
-              title={collapsed ? label : undefined}
-            >
-              <Icon size={19} strokeWidth={1.8} />
-              <span className="nav-item__label">{label}</span>
-              {count ? <span className="nav-item__count">{count}</span> : null}
-            </button>
-          ))}
+          {primaryNav.map(({ label, icon: Icon }) => {
+            const count = label === 'Agents' ? agentCount : label === 'Workflows' ? workflowCount : undefined
+            return (
+              <button
+                key={label}
+                className={`nav-item ${activeNav === label ? 'is-active' : ''}`}
+                onClick={() => onNavChange(label)}
+                aria-current={activeNav === label ? 'page' : undefined}
+                title={collapsed ? label : undefined}
+              >
+                <Icon size={19} strokeWidth={1.8} />
+                <span className="nav-item__label">{label}</span>
+                {count !== undefined ? <span className="nav-item__count">{count}</span> : null}
+              </button>
+            )
+          })}
         </nav>
 
         <div className="sidebar__footer">
@@ -89,10 +96,10 @@ export function Sidebar({
             <span className="nav-item__label">Settings</span>
           </button>
           <button className="account-card" aria-label="Open account menu">
-            <span className="avatar">AM</span>
+            <span className="avatar">ĐA</span>
             <span className="account-card__copy">
-              <strong>Alex Morgan</strong>
-              <small>alex@northstar.co</small>
+              <strong>Đỗ Đức Anh</strong>
+              <small>duc.anh@palmind.ai</small>
             </span>
             <ChevronDown className="account-card__chevron" size={15} />
           </button>

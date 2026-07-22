@@ -12,6 +12,20 @@ export interface Agent {
   runs: number
 }
 
+export interface WorkflowDraft {
+  name: string
+  objective: string
+  completedSteps: number
+  totalSteps: number
+}
+
+export const initialWorkflow: WorkflowDraft = {
+  name: 'Campaign Content Engine',
+  objective: 'Research, shape, and quality-check a complete launch campaign with your AI team.',
+  completedSteps: 5,
+  totalSteps: 7,
+}
+
 export interface ActivityItem {
   id: string
   title: string
