@@ -40,8 +40,9 @@ export function Sidebar({
       <button
         className={`sidebar-backdrop ${mobileOpen ? 'is-visible' : ''}`}
         aria-label="Close navigation"
+        aria-hidden="true"
         onClick={onCloseMobile}
-        tabIndex={mobileOpen ? 0 : -1}
+        tabIndex={-1}
       />
       <aside className={`sidebar ${collapsed ? 'is-collapsed' : ''} ${mobileOpen ? 'is-open' : ''}`}>
         <div className="sidebar__top">

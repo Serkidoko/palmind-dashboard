@@ -414,8 +414,8 @@ h3,
   backdrop-filter: blur(14px);
 }
 
-.topbar__menu,
-.sidebar__mobile-close,
+.icon-button.topbar__menu,
+.icon-button.sidebar__mobile-close,
 .sidebar-backdrop {
   display: none;
 }
@@ -536,7 +536,9 @@ h3,
 }
 
 .primary-button {
+  flex: 0 0 auto;
   color: #fffaf6;
+  white-space: nowrap;
   background: var(--accent);
   border: 1px solid var(--accent);
 }
@@ -1376,8 +1378,8 @@ h3,
     pointer-events: auto;
   }
 
-  .sidebar__mobile-close,
-  .topbar__menu {
+  .icon-button.sidebar__mobile-close,
+  .icon-button.topbar__menu {
     display: inline-grid;
   }
 
@@ -1502,10 +1504,6 @@ h3,
   .icon-button {
     width: 40px;
     height: 40px;
-  }
-
-  .topbar__actions .icon-button:not(.notification-button) {
-    display: none;
   }
 
   .continue-card {
